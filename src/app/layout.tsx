@@ -5,6 +5,7 @@ import { AssistantProvider } from "@/store/assistant-store";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AssistantDrawer } from "@/components/assistant/AssistantDrawer";
+import { SkipToContentLink } from "@/components/ui/SkipToContentLink";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -35,8 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
       <body className="flex min-h-screen flex-col bg-corvant-bg font-sans text-corvant-text antialiased">
         <AssistantProvider>
+          <SkipToContentLink />
           <Navbar />
-          <div className="flex-1">{children}</div>
+          <div id="main-content" className="flex-1">{children}</div>
           <Footer />
           <AssistantDrawer />
         </AssistantProvider>
