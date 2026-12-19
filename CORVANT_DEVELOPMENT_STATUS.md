@@ -2,8 +2,8 @@
 
 **Repository**: `https://github.com/S-T-HARINI/Corvant.git`  
 **Last Updated**: 2026-12-19  
-**Current Phase**: All 12 Phases Completed (Initial Production Release)  
-**Total Commits**: **400** (atomic, pushed to `origin main`)
+**Current Phase**: All 12 Phases Completed + Realistic Z-Anatomy / BodyParts3D GLB Upgrade  
+**Total Commits**: **429** (atomic, pushed to `origin main`)
 
 ## Completed Phases
 
@@ -26,9 +26,10 @@
 
 - **TypeScript (`npx tsc --noEmit`)**: Passed (`exit 0`, 0 errors)
 - **ESLint (`npm run lint`)**: Passed (`✔ No ESLint warnings or errors`)
-- **Vitest + React Testing Library (`npm test`)**: Passed (**34 / 34 test files, 66 / 66 tests**)
+- **Vitest + React Testing Library (`npm test`)**: Passed (**35 / 35 test files, 69 / 69 tests**, including `zanatomy-mapper.test.ts`)
 - **Production Build (`npm run build`)**: Passed (**239 / 239 static/SSG pages generated**, including **206** `/specimens/[id]` routes and **11** `/systems/[slug]` routes; shared First Load JS `103 kB`)
-- **Playwright E2E (`e2e/corvant.spec.ts`)**: Test spec authored and committed covering all 13 routes, synonym search, and interactive quiz flow. *(Browser execution not run in this session — install Playwright browsers via `npx playwright install` before running `npm run test:e2e`.)*
+- **Live Browser Visual Verification (`http://localhost:3031/atlas`)**: Verified all 7 Z-Anatomy Draco GLBs served HTTP `200` with zero console errors, including the **Full Nervous System** preset (580 nervous nodes rendered over ghosted 25% skeleton).
+- **Playwright E2E (`e2e/corvant.spec.ts`)**: Test spec authored and committed covering all 13 routes, synonym search, and interactive quiz flow. *(CLI Playwright suite not run in this session — install browsers via `npx playwright install` before running `npm run test:e2e`.)*
 
 ## Catalogue & Architecture Summary
 
@@ -46,7 +47,8 @@
 
 ## Asset Provenance & Scientific Honesty
 
-- All built-in 3D geometry is explicitly tagged `illustrative_procedural` (`validated: false`).
+- **Primary 3D Human Atlas (`/atlas`, Home Preview, macroscopic `/specimens/[id]`)**: Real **Z-Anatomy (CC BY-SA 4.0) / BodyParts3D (DBCLS, CC BY-SA 2.1 Japan)** Draco-compressed GLB meshes (**2,827+ named nodes** across `skeletal.glb`, `joints.glb`, `muscular.glb`, `nervous.glb`, `cardiovascular.glb`, `visceral.glb`, `lymphatic.glb`; full credits in `public/models/LICENSE-Z-ANATOMY.txt`).
+- **Microscopic, Cutaway & Simulation Geometry**: Explicitly tagged `illustrative_procedural` (`validated: false`).
 - All imaging plates in `/imaging` are explicitly labeled as **Illustrative Schematic Anatomical Plates — Not Patient CT/MRI Scans**.
 - Physiology animations and biomechanics rigs are labeled as **qualitative educational demonstrations / simplified rigid-body models**.
 - Citations reference only established textbooks and terminologies (*Terminologia Anatomica TA2*, *OpenStax Anatomy & Physiology 2e*, *Gray's Anatomy 42nd ed.*, *Netter's Atlas 8th ed.*, *Ross Histology 8th ed.*, *Guyton & Hall 14th ed.*, *Neumann Kinesiology 3rd ed.*).
