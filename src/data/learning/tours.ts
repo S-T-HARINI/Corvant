@@ -1,0 +1,100 @@
+import type { GuidedTour } from "@/types/learning";
+
+export const GUIDED_TOURS: GuidedTour[] = [
+  {
+    id: "tour-femur-to-cell",
+    title: "Femur: From Whole Bone to Nanoscale Matrix",
+    subtitle: "8-level multi-scale tour through CORVANT's reference specimen",
+    difficulty: "Intermediate",
+    estimatedMinutes: 8,
+    system: "skeletal",
+    stops: [
+      {
+        id: "st1",
+        title: "Locate the Femur in the Skeleton",
+        description: "The paired femora span from the pelvic acetabulum to the knee, supporting full bipedal body weight.",
+        specimenId: "femur",
+        focusLayers: [8, 9],
+        keyTakeaway: "Notice the femoral neck angle (~125°–135°) offsetting the thigh laterally from the pelvis.",
+      },
+      {
+        id: "st2",
+        title: "Inspect Cortical vs. Trabecular Bone",
+        description: "Dense cortical bone lines the shaft while porous trabecular struts reinforce the proximal head and distal condyles.",
+        specimenId: "femur",
+        keyTakeaway: "Mass is minimized where bending stresses are lowest inside the hollow medullary cavity.",
+      },
+      {
+        id: "st3",
+        title: "Descend to the Osteon",
+        description: "At 100–400 µm resolution, compact bone reveals concentric lamellae surrounding Haversian neurovascular canals.",
+        specimenId: "osteon",
+        keyTakeaway: "Alternating collagen orientations resist multidirectional shear and torsion.",
+      },
+    ],
+  },
+  {
+    id: "tour-cardiopulmonary",
+    title: "Cardiopulmonary Coupling",
+    subtitle: "How heart, great vessels, lungs, and diaphragm sustain oxygenation",
+    difficulty: "Beginner",
+    estimatedMinutes: 6,
+    system: "cardiovascular",
+    stops: [
+      {
+        id: "cp1",
+        title: "The Four-Chambered Heart",
+        description: "Right heart drives low-pressure pulmonary circulation; thick-walled left ventricle drives high-pressure systemic flow.",
+        specimenId: "heart",
+        focusLayers: [5, 7],
+        keyTakeaway: "One-way AV and semilunar valves enforce unidirectional pulsatile flow.",
+      },
+      {
+        id: "cp2",
+        title: "Conducting Airways & Lungs",
+        description: "The trachea bifurcates at the carina into branching bronchi terminating at ~300–500 million alveoli.",
+        specimenId: "lungs",
+        keyTakeaway: "Right lung has 3 lobes; left lung has 2 lobes and the cardiac notch.",
+      },
+      {
+        id: "cp3",
+        title: "Alveolar Gas Exchange",
+        description: "Ultra-thin Type I pneumocytes and pulmonary capillaries enable passive diffusion of O2 and CO2.",
+        specimenId: "alveolus",
+        keyTakeaway: "Type II pneumocytes secrete surfactant to prevent alveolar collapse.",
+      },
+    ],
+  },
+  {
+    id: "tour-neural-pathway",
+    title: "Command to Contraction",
+    subtitle: "Follow a motor signal from brain to spinal cord to sarcomere",
+    difficulty: "Advanced",
+    estimatedMinutes: 7,
+    system: "nervous",
+    stops: [
+      {
+        id: "np1",
+        title: "Cerebral Cortex & Brainstem",
+        description: "Voluntary motor plans originate in the precentral gyrus and descend through internal capsule and brainstem pyramids.",
+        specimenId: "brain",
+        focusLayers: [6],
+        keyTakeaway: "Cerebellum calibrates timing, balance, and precision in real time.",
+      },
+      {
+        id: "np2",
+        title: "Spinal Cord & Peripheral Trunks",
+        description: "Lower motor neurons exit ventral roots into plexuses such as the brachial plexus and sciatic nerve.",
+        specimenId: "spinal-cord",
+        keyTakeaway: "Myelinated axons conduct rapid saltatory impulses across nodes of Ranvier.",
+      },
+      {
+        id: "np3",
+        title: "Biceps Brachii & Sarcomere",
+        description: "Acetylcholine at the neuromuscular junction triggers Ca2+ release and actin-myosin sliding.",
+        specimenId: "sarcomere",
+        keyTakeaway: "I-bands and H-zones narrow during contraction while thick A-bands stay constant.",
+      },
+    ],
+  },
+];
