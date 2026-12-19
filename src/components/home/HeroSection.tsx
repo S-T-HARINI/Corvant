@@ -5,6 +5,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ArrowRight, Compass, Bone } from "lucide-react";
 import { ViewerSkeleton } from "@/components/ui/Skeleton";
+import { ALL_SPECIMENS } from "@/data/specimens";
 
 const Hero3DPreview = dynamic(
   () => import("./Hero3DPreview").then((m) => m.Hero3DPreview),
@@ -68,7 +69,7 @@ export function HeroSection() {
             </div>
             <div>
               <dt className="text-[10px] uppercase tracking-wider text-corvant-muted">Specimens</dt>
-              <dd className="mt-1 font-mono text-xl font-semibold text-corvant-cyan">55</dd>
+              <dd className="mt-1 font-mono text-xl font-semibold text-corvant-cyan">{ALL_SPECIMENS.length}</dd>
             </div>
           </dl>
         </div>
