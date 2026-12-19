@@ -1,0 +1,96 @@
+import type { BiomechanicsJoint } from "@/types/simulation";
+
+export const BIOMECHANICS_JOINTS: BiomechanicsJoint[] = [
+  {
+    id: "elbow",
+    name: "Elbow Joint",
+    jointType: "Synovial Hinge (Ginglymus)",
+    linkedSpecimenId: "elbow-joint",
+    summary: "Primary upper-limb hinge joint enabling controlled flexion and extension of the forearm relative to the humerus.",
+    simplifiedModelNote: "Simplified single-axis rigid-body kinematic model. Real elbow motion includes slight carrying-angle valgus and humeroulnar roll-glide.",
+    bonesInvolved: ["Humerus", "Ulna", "Radius"],
+    ligamentsHighlighted: ["Ulnar collateral ligament (UCL)", "Radial collateral ligament (RCL)", "Annular ligament"],
+    axes: [
+      {
+        id: "flexion",
+        label: "Flexion / Extension",
+        movementName: "Elbow Flexion",
+        positiveLabel: "Flexion",
+        negativeLabel: "Extension",
+        plane: "sagittal",
+        minDegrees: 0,
+        maxDegrees: 145,
+        defaultDegrees: 35,
+        agonistMuscles: ["Biceps brachii", "Brachialis", "Brachioradialis"],
+        antagonistMuscles: ["Triceps brachii", "Anconeus"],
+      },
+    ],
+  },
+  {
+    id: "knee",
+    name: "Knee Joint",
+    jointType: "Modified Synovial Hinge",
+    linkedSpecimenId: "knee-joint",
+    summary: "Weight-bearing lower-limb articulation coupling femoral condyles and tibial plateaus during gait flexion-extension.",
+    simplifiedModelNote: "Simplified single-axis kinematic rig. Real knee arthrokinematics involve femoral rollback and screw-home axial rotation.",
+    bonesInvolved: ["Femur", "Tibia", "Patella"],
+    ligamentsHighlighted: ["Anterior cruciate ligament (ACL)", "Posterior cruciate ligament (PCL)", "Medial/Lateral collaterals"],
+    axes: [
+      {
+        id: "flexion",
+        label: "Flexion / Extension",
+        movementName: "Knee Flexion",
+        positiveLabel: "Flexion",
+        negativeLabel: "Full Extension",
+        plane: "sagittal",
+        minDegrees: 0,
+        maxDegrees: 135,
+        defaultDegrees: 25,
+        agonistMuscles: ["Hamstrings (biceps femoris, semitendinosus, semimembranosus)", "Gastrocnemius"],
+        antagonistMuscles: ["Quadriceps femoris"],
+      },
+    ],
+  },
+  {
+    id: "shoulder",
+    name: "Shoulder (Glenohumeral) Joint",
+    jointType: "Synovial Ball-and-Socket",
+    linkedSpecimenId: "shoulder-joint",
+    summary: "Multiaxial upper-limb articulation combining sagittal flexion-extension with coronal abduction-adduction.",
+    simplifiedModelNote: "Simplified 2-DOF glenohumeral rig (does not simulate full coupled scapulothoracic rhythm).",
+    bonesInvolved: ["Scapula (glenoid fossa)", "Humerus (head)"],
+    ligamentsHighlighted: ["Glenohumeral ligaments", "Coracohumeral ligament", "Rotator cuff tendons"],
+    axes: [
+      {
+        id: "flexion",
+        label: "Flexion / Extension",
+        movementName: "Shoulder Flexion",
+        positiveLabel: "Flexion",
+        negativeLabel: "Extension",
+        plane: "sagittal",
+        minDegrees: -45,
+        maxDegrees: 165,
+        defaultDegrees: 20,
+        agonistMuscles: ["Anterior deltoid", "Pectoralis major (clavicular)", "Coracobrachialis"],
+        antagonistMuscles: ["Latissimus dorsi", "Posterior deltoid", "Teres major"],
+      },
+      {
+        id: "abduction",
+        label: "Abduction / Adduction",
+        movementName: "Shoulder Abduction",
+        positiveLabel: "Abduction",
+        negativeLabel: "Adduction",
+        plane: "coronal",
+        minDegrees: 0,
+        maxDegrees: 150,
+        defaultDegrees: 30,
+        agonistMuscles: ["Supraspinatus", "Lateral deltoid"],
+        antagonistMuscles: ["Pectoralis major", "Latissimus dorsi"],
+      },
+    ],
+  },
+];
+
+export function clampJointAngle(angle: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, angle));
+}
