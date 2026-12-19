@@ -34,11 +34,17 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <DisclaimerBanner title="Scientific Honesty & Non-Diagnostic Notice">
-        CORVANT is strictly an educational visualization platform — NOT a medical diagnostic
-        service. All bundled 3D meshes are illustrative procedural representations
-        (`validated: false`), and all cross-sectional imaging plates are illustrative
-        schematic diagrams rather than authentic patient CT/MRI scans.
+      <DisclaimerBanner title="Scientific Provenance & CC BY-SA 4.0 Attribution">
+        CORVANT&apos;s interactive 3D Human Atlas renders <strong>2,827+ real anatomical meshes</strong>{" "}
+        derived from <strong>Z-Anatomy (CC BY-SA 4.0)</strong> and{" "}
+        <strong>BodyParts3D / DBCLS (CC BY-SA 2.1 Japan)</strong> (including Brain,
+        Spinal Cord, Cranial &amp; Peripheral Nerves, Skeleton, Muscles, Joints,
+        Cardiovascular, Visceral, and Lymphatic systems; see{" "}
+        <code>public/models/LICENSE-Z-ANATOMY.txt</code> for full credits including
+        University of Dundee CAHID and University of Washington). Microscopic cellular
+        scenes, cross-section cutaways, physiology/biomechanics simulations, and
+        schematic imaging plates remain clearly labeled illustrative educational models.
+        CORVANT is strictly educational and NOT a medical diagnostic service.
       </DisclaimerBanner>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
