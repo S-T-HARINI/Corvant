@@ -364,7 +364,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     ]
   );
 
-  return <AtlasContext.Provider value={value}>{children}</AtlasContext.Provider>;
+  return React.createElement(AtlasContext.Provider, { value }, children);
 }
 
 export function useAtlas(): AtlasStoreValue {
