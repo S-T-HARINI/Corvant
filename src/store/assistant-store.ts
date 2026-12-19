@@ -139,7 +139,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
     ]
   );
 
-  return <AssistantCtx.Provider value={value}>{children}</AssistantCtx.Provider>;
+  return React.createElement(AssistantCtx.Provider, { value }, children);
 }
 
 export function useAssistant() {
