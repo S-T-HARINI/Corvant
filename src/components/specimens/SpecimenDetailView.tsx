@@ -127,6 +127,8 @@ export function SpecimenDetailView({ specimen }: { specimen: AnatomicalEntity })
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-4">
           <SpecimenCanvas
+            specimenId={specimen.id}
+            system={specimen.system}
             proceduralKey={specimen.modelAssetRef.proceduralKey}
             provenanceKind={specimen.provenance.kind}
             validated={specimen.provenance.validated}
