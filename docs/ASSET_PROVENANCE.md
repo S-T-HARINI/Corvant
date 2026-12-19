@@ -1,21 +1,31 @@
-# CORVANT Asset Provenance Register
+# CORVANT Asset Provenance & Attribution Register
 
-## Built-In Procedural 3D Geometry
+## Primary 3D Human Atlas Dataset (Realistic GLB Meshes)
 
-All built-in 3D meshes rendered by CORVANT in the Human Atlas, Specimen Explorer, Microscopic Explorer, Physiology Laboratory, and Biomechanics Laboratory are procedurally generated using Three.js primitives, `LatheGeometry`, `TubeGeometry`, `ExtrudeGeometry`, and `CatmullRomCurve3`.
+CORVANT's interactive 3D Human Atlas (`/atlas`), Home Hero preview, and macroscopic Specimen Explorer views render **2,827+ individually named anatomical structures** from **Z-Anatomy / BodyParts3D**, compressed with Draco and bundled in `public/models/`:
 
-| Asset Group | Provenance Kind | License | Validation Status |
-|---|---|---|---|
-| 10-Layer Human Atlas (Layers 01–10) | `illustrative_procedural` | Project source (MIT-compatible) | `illustrative_unvalidated` (`validated: false`) |
-| Individual Specimen 3D Meshes | `illustrative_procedural` | Project source | `illustrative_unvalidated` (`validated: false`) |
-| Femur 8-Level Reference Meshes | `illustrative_procedural` | Project source | `illustrative_unvalidated` (`validated: false`) |
-| Microscopic Multi-Scale Scenes | `illustrative_procedural` | Project source | `illustrative_unvalidated` (`validated: false`) |
-| Physiology & Biomechanics Rigs | `illustrative_procedural` | Project source | `illustrative_unvalidated` (`validated: false`) |
+| File | System | Nodes | Meshes | Size | License |
+|---|---|---:|---:|---:|---|
+| `skeletal.glb` | Skeletal System | 277 | 160 | 1.86 MB | CC BY-SA 4.0 |
+| `joints.glb` | Joints, Cartilage & Ligaments | 349 | 184 | 0.92 MB | CC BY-SA 4.0 |
+| `muscular.glb` | Muscular System & Fascia | 669 | 341 | 4.50 MB | CC BY-SA 4.0 |
+| `nervous.glb` | Nervous System (Brain, Spinal Cord, Cranial & Peripheral Nerves) | 580 | 317 | 3.80 MB | CC BY-SA 4.0 |
+| `cardiovascular.glb` | Heart, Arterial & Venous Trees | 676 | 429 | 5.61 MB | CC BY-SA 4.0 |
+| `visceral.glb` | Thoracic, Abdominal & Pelvic Organs | 118 | 105 | 1.84 MB | CC BY-SA 4.0 |
+| `lymphatic.glb` | Lymphatic Vessels, Nodes & Thymus | 158 | 100 | 0.42 MB | CC BY-SA 4.0 |
 
-## External Licensed Dataset Integration
+### Required Attribution (`public/models/LICENSE-Z-ANATOMY.txt`)
 
-To upgrade any specimen with scientifically segmented anatomical meshes:
-1. Obtain appropriately licensed GLB/glTF 2.0 geometry (e.g., **BodyParts3D** CC-BY-SA 2.1 JP, **NIH 3D Print Exchange** public-domain/CC models, or institutional CT/MRI segmentations).
-2. Align to CORVANT's metric coordinate frame (`src/lib/assets/coordinate-system.ts`).
-3. Place the `.glb` file in `public/models/`.
-4. Register provenance, source, license, and attribution in `src/lib/assets/asset-registry.ts`.
+- **"BodyParts3D — The Database Center for Life Science (DBCLS) — CC BY-SA 2.1 Japan"**
+- **"Z-Anatomy — The open source atlas of anatomy — CC BY-SA 4.0"**
+- Adapted sub-models: *"Brainder" and "White matter"* (University of Washington), *"Cranial Nerves and Foramina"* (University of Dundee, CAHID — CC BY 4.0), *"Anatomy of the Inner Ear"* (University of Dundee School of Medicine — CC BY-NC-SA 4.0), and *"Kidney"* (lissiecowley — CC BY-NC 4.0).
+- Draco web-ready GLB exports sourced via open-source Z-Anatomy web packaging (`nqwrc/3d-anatomy`).
+
+## Fallback & Microscopic/Simulation Geometry
+
+| Asset Group | Provenance Kind | Validation Status |
+|---|---|---|
+| Microscopic Multi-Scale Scenes (Osteon, Cells, Sarcomere, Alveolus, etc.) | `illustrative_procedural` | `illustrative_unvalidated` (`validated: false`) |
+| Bone / Kidney Cutaway Views | `illustrative_procedural` | `illustrative_unvalidated` (`validated: false`) |
+| Physiology & Biomechanics Qualitative Rigs | `illustrative_procedural` | `illustrative_unvalidated` (`validated: false`) |
+| Schematic Cross-Sectional Plates (`/imaging`) | Illustrative schematic vector plates | NOT patient CT/MRI scans |
