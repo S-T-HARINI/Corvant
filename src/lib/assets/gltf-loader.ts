@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
 export interface LoadedGLTFEntry {
   gltf: GLTF;
@@ -7,10 +8,24 @@ export interface LoadedGLTFEntry {
   byteEstimate: number;
 }
 
-const MAX_CACHE_ENTRIES = 16;
+const MAX_CACHE_ENTRIES = 20;
 const gltfCache = new Map<string, LoadedGLTFEntry>();
 const pendingLoads = new Map<string, Promise<GLTF>>();
-const loaderInstance = typeof window !== "undefined" ? new GLTFLoader() : null;
+
+let sharedLoader: GLTFLoader | null = null;
+let sharedDracoLoader: DRACOLoader | null = null;
+
+function getGLTFLoader(): GLTFLoader | null {
+  if (typeof window === "undefined") return null;
+  if (!sharedLoader) {
+    sharedLoader = new GLTFLoader();
+    sharedDracoLoader = new DRACOLoader();
+    sharedDracoLoader.setDecoderPath("/draco/");
+    sharedDracoLoader.preload();
+    sharedLoader.setDRACOLoader(sharedDracoLoader);
+  }
+  return sharedLoader;
+}
 
 export function disposeObject3D(root: THREE.Object3D): void {
   root.traverse((child) => {
@@ -61,7 +76,8 @@ export async function loadGLTFAsset(
   url: string,
   onProgress?: (percent: number) => void
 ): Promise<GLTF | null> {
-  if (!loaderInstance) return null;
+  const loader = getGLTFLoader();
+  if (!loader) return null;
 
   const cached = gltfCache.get(url);
   if (cached) {
@@ -74,7 +90,7 @@ export async function loadGLTFAsset(
   if (inflight) return inflight;
 
   const promise = new Promise<GLTF>((resolve, reject) => {
-    loaderInstance.load(
+    loader.load(
       url,
       (gltf) => {
         gltfCache.set(url, {
@@ -103,7 +119,6 @@ export async function loadGLTFAsset(
   try {
     return await promise;
   } catch {
-    // Graceful missing-asset fallback handled by caller
     return null;
   }
 }
