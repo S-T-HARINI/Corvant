@@ -15,6 +15,7 @@ import {
 } from "@/lib/learning-storage";
 import type { LearningProgress } from "@/types/learning";
 import { QuizRunner } from "./QuizRunner";
+import { FlashcardsRunner } from "./FlashcardsRunner";
 
 export function LearningCenterClient() {
   const [tab, setTab] = useState("quizzes");
@@ -73,6 +74,7 @@ export function LearningCenterClient() {
         onChange={setTab}
         items={[
           { id: "quizzes", label: "Interactive Quiz", count: 10 },
+          { id: "flashcards", label: "Flashcards", count: GLOSSARY_TERMS.length },
           { id: "tours", label: "Guided Tours", count: GUIDED_TOURS.length },
           { id: "exercises", label: "Dissection Exercises", count: DISSECTION_EXERCISES.length },
           { id: "glossary", label: "Terminology Glossary", count: GLOSSARY_TERMS.length },
@@ -86,6 +88,8 @@ export function LearningCenterClient() {
           }}
         />
       )}
+
+      {tab === "flashcards" && <FlashcardsRunner />}
 
       {tab === "tours" && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
