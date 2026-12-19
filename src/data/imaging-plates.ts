@@ -1,0 +1,153 @@
+import type { ExternalDatasetManifest, SchematicSlicePlate } from "@/types/imaging";
+
+/**
+ * ILLUSTRATIVE SCHEMATIC CROSS-SECTIONAL ANATOMICAL PLATES
+ * IMPORTANT: These are vector educational diagrams — NOT real patient CT or MRI scans.
+ */
+export const SCHEMATIC_IMAGING_PLATES: SchematicSlicePlate[] = [
+  // AXIAL PLATES
+  {
+    id: "axial-cranial",
+    plane: "axial",
+    sliceIndex: 0,
+    anatomicalLevel: "Level C — Cranial / Ventricles",
+    bodyPositionNormalized: 0.93,
+    title: "Axial Cranial Schematic Plate",
+    summary: "Illustrative horizontal schematic through the cranial vault depicting outer skull bone, paired cerebral hemispheres, and lateral ventricles.",
+    modalityStyle: "schematic_mri",
+    outerContourPath: "M200 40 C275 40 322 108 322 195 C322 288 272 355 200 355 C128 355 78 288 78 195 C78 108 125 40 200 40 Z",
+    secondaryContours: [
+      { d: "M200 54 C264 54 307 115 307 195 C307 278 262 340 200 340 C138 340 93 278 93 195 C93 115 136 54 200 54 Z", fill: "#1e293b", stroke: "#475569", opacity: 0.9 },
+    ],
+    structures: [
+      { id: "ax-cr-skull", label: "Skull (Outer Table)", specimenId: "skull", system: "skeletal", description: "Neurocranial compact and diploë bone enclosing the brain.", shape: "ellipse", coords: { cx: 200, cy: 196, rx: 118, ry: 154 }, fillTone: "#94a3b8", labelX: 200, labelY: 46 },
+      { id: "ax-cr-hem-l", label: "Left Hemisphere", specimenId: "brain", system: "nervous", description: "Cerebral cortex and deep white matter.", shape: "ellipse", coords: { cx: 242, cy: 196, rx: 48, ry: 116 }, fillTone: "#475569", labelX: 256, labelY: 145 },
+      { id: "ax-cr-hem-r", label: "Right Hemisphere", specimenId: "brain", system: "nervous", description: "Cerebral cortex and deep white matter.", shape: "ellipse", coords: { cx: 158, cy: 196, rx: 48, ry: 116 }, fillTone: "#475569", labelX: 144, labelY: 145 },
+      { id: "ax-cr-vent", label: "Lateral Ventricles (CSF)", specimenId: "brain", system: "nervous", description: "Cerebrospinal fluid cavities within each hemisphere.", shape: "ellipse", coords: { cx: 200, cy: 185, rx: 22, ry: 34 }, fillTone: "#0f172a", labelX: 200, labelY: 230 },
+    ],
+  },
+  {
+    id: "axial-thorax",
+    plane: "axial",
+    sliceIndex: 1,
+    anatomicalLevel: "Level T6 — Mid-Thorax",
+    bodyPositionNormalized: 0.72,
+    title: "Axial Thoracic Schematic Plate",
+    summary: "Illustrative horizontal cross-section through the thorax showing lungs, mediastinal heart, descending aorta, sternum, and thoracic vertebra.",
+    modalityStyle: "schematic_ct",
+    outerContourPath: "M200 72 C300 72 355 128 355 200 C355 272 296 320 200 320 C104 320 45 272 45 200 C45 128 100 72 200 72 Z",
+    secondaryContours: [],
+    structures: [
+      { id: "ax-th-lung-r", label: "Right Lung", specimenId: "lungs", system: "respiratory", description: "Air-filled right pleural cavity (radiolucent dark schematic tone).", shape: "ellipse", coords: { cx: 132, cy: 195, rx: 58, ry: 74 }, fillTone: "#0b1220", labelX: 112, labelY: 195 },
+      { id: "ax-th-lung-l", label: "Left Lung", specimenId: "lungs", system: "respiratory", description: "Left pleural cavity contoured around the heart.", shape: "ellipse", coords: { cx: 274, cy: 198, rx: 52, ry: 68 }, fillTone: "#0b1220", labelX: 292, labelY: 198 },
+      { id: "ax-th-heart", label: "Heart", specimenId: "heart", system: "cardiovascular", description: "Middle mediastinal muscular four-chambered pump tilted slightly left.", shape: "ellipse", coords: { cx: 212, cy: 158, rx: 40, ry: 44 }, fillTone: "#7f2d2d", labelX: 212, labelY: 158 },
+      { id: "ax-th-aorta", label: "Descending Aorta", specimenId: "aorta", system: "cardiovascular", description: "Large systemic artery anterior-left to the vertebral body.", shape: "circle", coords: { cx: 216, cy: 236, r: 14 }, fillTone: "#b91c1c", labelX: 234, labelY: 238 },
+      { id: "ax-th-vert", label: "Thoracic Vertebra", specimenId: "thoracic-vertebra", system: "skeletal", description: "Weight-bearing vertebral body protecting the spinal canal.", shape: "circle", coords: { cx: 200, cy: 272, r: 22 }, fillTone: "#cbd5e1", labelX: 200, labelY: 276 },
+      { id: "ax-th-sternum", label: "Sternum", specimenId: "rib-cage", system: "skeletal", description: "Anterior midline bone of the thoracic cage.", shape: "ellipse", coords: { cx: 200, cy: 96, rx: 22, ry: 9 }, fillTone: "#e2e8f0", labelX: 200, labelY: 96 },
+    ],
+  },
+  {
+    id: "axial-abdomen",
+    plane: "axial",
+    sliceIndex: 2,
+    anatomicalLevel: "Level L1 — Upper Abdomen",
+    bodyPositionNormalized: 0.58,
+    title: "Axial Abdominal Schematic Plate",
+    summary: "Illustrative abdominal schematic featuring the liver, stomach, spleen, retroperitoneal kidneys, aorta, and lumbar vertebra.",
+    modalityStyle: "schematic_ct",
+    outerContourPath: "M200 78 C295 78 352 132 352 200 C352 270 292 318 200 318 C108 318 48 270 48 200 C48 132 105 78 200 78 Z",
+    secondaryContours: [],
+    structures: [
+      { id: "ax-ab-liver", label: "Liver", specimenId: "liver", system: "digestive", description: "Large right-sided metabolic organ.", shape: "ellipse", coords: { cx: 132, cy: 162, rx: 60, ry: 52 }, fillTone: "#7c5539", labelX: 126, labelY: 160 },
+      { id: "ax-ab-stomach", label: "Stomach", specimenId: "stomach", system: "digestive", description: "Gas- and fluid-filled left upper quadrant organ.", shape: "ellipse", coords: { cx: 235, cy: 148, rx: 38, ry: 28 }, fillTone: "#475569", labelX: 235, labelY: 148 },
+      { id: "ax-ab-spleen", label: "Spleen", specimenId: "spleen", system: "lymphatic", description: "Left posterolateral lymphoid organ.", shape: "ellipse", coords: { cx: 296, cy: 195, rx: 24, ry: 34 }, fillTone: "#3a6b52", labelX: 296, labelY: 196 },
+      { id: "ax-ab-kid-r", label: "Right Kidney", specimenId: "kidney", system: "urinary", description: "Retroperitoneal filtration organ.", shape: "ellipse", coords: { cx: 142, cy: 252, rx: 26, ry: 20 }, fillTone: "#6b475a", labelX: 134, labelY: 254 },
+      { id: "ax-ab-kid-l", label: "Left Kidney", specimenId: "kidney", system: "urinary", description: "Retroperitoneal filtration organ.", shape: "ellipse", coords: { cx: 258, cy: 252, rx: 26, ry: 20 }, fillTone: "#6b475a", labelX: 264, labelY: 254 },
+      { id: "ax-ab-vert", label: "Lumbar Vertebra", specimenId: "thoracic-vertebra", system: "skeletal", description: "Anterior vertebral body.", shape: "circle", coords: { cx: 200, cy: 266, r: 22 }, fillTone: "#cbd5e1", labelX: 200, labelY: 268 },
+    ],
+  },
+  {
+    id: "axial-thigh",
+    plane: "axial",
+    sliceIndex: 3,
+    anatomicalLevel: "Mid-Thigh — Femoral Diaphysis",
+    bodyPositionNormalized: 0.34,
+    title: "Axial Mid-Thigh Schematic Plate",
+    summary: "Illustrative cross-section highlighting the central femur cortical ring and medullary cavity surrounded by anterior quadriceps and posterior compartments.",
+    modalityStyle: "schematic_mri",
+    outerContourPath: "M200 58 C275 58 320 120 320 200 C320 280 272 340 200 340 C128 340 80 280 80 200 C80 120 125 58 200 58 Z",
+    secondaryContours: [],
+    structures: [
+      { id: "ax-thg-quads", label: "Quadriceps Femoris", specimenId: "quadriceps-femoris", system: "muscular", description: "Anterior thigh extensor compartment.", shape: "ellipse", coords: { cx: 200, cy: 130, rx: 86, ry: 48 }, fillTone: "#7a3b3b", labelX: 200, labelY: 118 },
+      { id: "ax-thg-femur", label: "Femur Cortex & Marrow", specimenId: "femur", system: "skeletal", description: "Thick compact cortical ring surrounding yellow marrow cavity.", shape: "circle", coords: { cx: 204, cy: 202, r: 30 }, fillTone: "#e2ddd0", labelX: 204, labelY: 204 },
+      { id: "ax-thg-sciatic", label: "Sciatic Nerve", specimenId: "sciatic-nerve", system: "nervous", description: "Posterior compartment major nerve trunk.", shape: "circle", coords: { cx: 202, cy: 268, r: 10 }, fillTone: "#ca8a04", labelX: 226, labelY: 272 },
+    ],
+  },
+  // CORONAL PLATE
+  {
+    id: "coronal-torso",
+    plane: "coronal",
+    sliceIndex: 0,
+    anatomicalLevel: "Mid-Coronal Torso",
+    bodyPositionNormalized: 0.5,
+    title: "Coronal Torso Schematic Plate",
+    summary: "Illustrative frontal view illustrating the symmetry of paired lungs, midline heart, diaphragm dome, liver, stomach, and pelvic frame.",
+    modalityStyle: "schematic_ct",
+    outerContourPath: "M125 32 L275 32 C315 55 325 140 315 245 L305 365 L95 365 L85 245 C75 140 85 55 125 32 Z",
+    secondaryContours: [],
+    structures: [
+      { id: "cor-lung-r", label: "Right Lung", specimenId: "lungs", system: "respiratory", description: "Right thoracic pleural chamber.", shape: "ellipse", coords: { cx: 145, cy: 118, rx: 46, ry: 66 }, fillTone: "#0c1828", labelX: 136, labelY: 116 },
+      { id: "cor-lung-l", label: "Left Lung", specimenId: "lungs", system: "respiratory", description: "Left thoracic pleural chamber with cardiac notch.", shape: "ellipse", coords: { cx: 255, cy: 118, rx: 44, ry: 62 }, fillTone: "#0c1828", labelX: 264, labelY: 116 },
+      { id: "cor-heart", label: "Heart", specimenId: "heart", system: "cardiovascular", description: "Mediastinal cardiac silhouette.", shape: "ellipse", coords: { cx: 208, cy: 138, rx: 32, ry: 38 }, fillTone: "#8f3131", labelX: 208, labelY: 140 },
+      { id: "cor-liver", label: "Liver", specimenId: "liver", system: "digestive", description: "Right subdiaphragmatic lobe.", shape: "ellipse", coords: { cx: 146, cy: 222, rx: 50, ry: 34 }, fillTone: "#7c5539", labelX: 144, labelY: 224 },
+      { id: "cor-stomach", label: "Stomach", specimenId: "stomach", system: "digestive", description: "Left subdiaphragmatic reservoir.", shape: "ellipse", coords: { cx: 244, cy: 232, rx: 34, ry: 28 }, fillTone: "#526072", labelX: 244, labelY: 234 },
+      { id: "cor-pelvis", label: "Pelvis", specimenId: "pelvis", system: "skeletal", description: "Inferior bony girdle.", shape: "ellipse", coords: { cx: 200, cy: 328, rx: 78, ry: 26 }, fillTone: "#cbd5e1", labelX: 200, labelY: 332 },
+    ],
+  },
+  // SAGITTAL PLATE
+  {
+    id: "sagittal-midline",
+    plane: "sagittal",
+    sliceIndex: 0,
+    anatomicalLevel: "Mid-Sagittal Plane",
+    bodyPositionNormalized: 0.5,
+    title: "Mid-Sagittal Schematic Plate",
+    summary: "Illustrative lateral midline slice showing brain, brainstem, spinal cord inside vertebral column, trachea, heart, diaphragm, and abdominal viscera.",
+    modalityStyle: "schematic_mri",
+    outerContourPath: "M150 28 C215 28 250 75 236 120 L256 140 L262 245 L254 365 L142 365 L138 220 C125 140 112 95 112 68 C112 42 128 28 150 28 Z",
+    secondaryContours: [],
+    structures: [
+      { id: "sag-brain", label: "Brain", specimenId: "brain", system: "nervous", description: "Cerebral cortex, cerebellum, and brainstem.", shape: "ellipse", coords: { cx: 175, cy: 66, rx: 46, ry: 32 }, fillTone: "#5b6472", labelX: 175, labelY: 66 },
+      { id: "sag-spine", label: "Spinal Cord", specimenId: "spinal-cord", system: "nervous", description: "Runs within vertebral canal.", shape: "ellipse", coords: { cx: 156, cy: 215, rx: 8, ry: 112 }, fillTone: "#d9b73f", labelX: 122, labelY: 205 },
+      { id: "sag-trachea", label: "Trachea", specimenId: "trachea", system: "respiratory", description: "Anterior conducting airway.", shape: "ellipse", coords: { cx: 212, cy: 142, rx: 8, ry: 32 }, fillTone: "#0c1828", labelX: 235, labelY: 138 },
+      { id: "sag-heart", label: "Heart", specimenId: "heart", system: "cardiovascular", description: "Anterior mediastinal cardiac pump.", shape: "ellipse", coords: { cx: 222, cy: 205, rx: 24, ry: 28 }, fillTone: "#8f3131", labelX: 224, labelY: 206 },
+      { id: "sag-liver", label: "Liver", specimenId: "liver", system: "digestive", description: "Abdominal wedge below diaphragm.", shape: "ellipse", coords: { cx: 216, cy: 268, rx: 32, ry: 24 }, fillTone: "#7c5539", labelX: 216, labelY: 268 },
+      { id: "sag-bladder", label: "Urinary Bladder", specimenId: "urinary-bladder", system: "urinary", description: "Anterior pelvic reservoir.", shape: "circle", coords: { cx: 226, cy: 336, r: 16 }, fillTone: "#6b475a", labelX: 226, labelY: 338 },
+    ],
+  },
+];
+
+export const EXAMPLE_EXTERNAL_DATASETS: ExternalDatasetManifest[] = [
+  {
+    id: "nlm-visible-human",
+    name: "NLM Visible Human Project (Reference Guide)",
+    source: "U.S. National Library of Medicine",
+    license: "Public NLM Terms of Use",
+    plane: "axial",
+    sliceCount: 1871,
+    modality: "Cryosection",
+    containsPHI: false,
+    notes: "Supported via local user-selected image sequence import; zero files are uploaded externally.",
+  },
+  {
+    id: "openneuro-t1w",
+    name: "OpenNeuro De-Identified Neuro MRI (Reference Guide)",
+    source: "OpenNeuro Public Repository",
+    license: "CC0 / CC-BY 4.0 (per dataset)",
+    plane: "sagittal",
+    sliceCount: 176,
+    modality: "MRI",
+    containsPHI: false,
+    notes: "Users may preview locally exported PNG/JPEG slice stacks directly in the browser.",
+  },
+];
