@@ -54,13 +54,13 @@ export function DissectionModeBar() {
           );
         })}
 
-        {state.isolatedStructureId && (
+        {(state.isolatedStructureId || state.isolatedMeshName) && (
           <button
             type="button"
-            onClick={() => isolateStructure(null)}
+            onClick={() => isolateStructure(null, null)}
             className="ml-auto rounded-md border border-teal-500/45 bg-teal-500/15 px-2.5 py-1 text-[11px] font-medium text-teal-300 hover:bg-teal-500/25"
           >
-            Exit Isolation ({state.isolatedStructureId})
+            Exit Isolation ({state.isolatedMeshName ?? state.isolatedStructureId})
           </button>
         )}
       </div>
