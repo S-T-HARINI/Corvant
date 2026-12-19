@@ -29,8 +29,11 @@ export function createInitialAtlasState(): AtlasState {
   return {
     layers: createInitialLayersState(),
     selectedStructureId: null,
+    selectedMeshName: null,
     hoveredStructureId: null,
+    hoveredMeshName: null,
     isolatedStructureId: null,
+    isolatedMeshName: null,
     dissectionMode: "normal",
     explodeFactor: 0,
     clippingAxis: "sagittal",
@@ -112,6 +115,7 @@ export function isolateLayerReducer(
     ...prev,
     layers: nextLayers,
     isolatedStructureId: null,
+    isolatedMeshName: null,
     dissectionMode: currentlyIsolated ? "normal" : "isolation",
   };
 }
@@ -140,9 +144,9 @@ export interface AtlasStoreValue {
   toggleLayerHighlight: (layer: LayerNumber) => void;
   applyLayerPreset: (presetId: string) => void;
   resetVisibility: () => void;
-  selectStructure: (id: string | null) => void;
-  hoverStructure: (id: string | null) => void;
-  isolateStructure: (id: string | null) => void;
+  selectStructure: (id: string | null, meshName?: string | null) => void;
+  hoverStructure: (id: string | null, meshName?: string | null) => void;
+  isolateStructure: (id: string | null, meshName?: string | null) => void;
   setDissectionMode: (mode: DissectionMode) => void;
   setExplodeFactor: (value: number) => void;
   setClippingAxis: (axis: ClippingAxis) => void;
@@ -196,6 +200,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         layers: nextLayers,
         isolatedStructureId: null,
+        isolatedMeshName: null,
         dissectionMode: "normal",
       };
     });
@@ -206,6 +211,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
       ...prev,
       layers: createInitialLayersState(),
       isolatedStructureId: null,
+      isolatedMeshName: null,
       dissectionMode: "normal",
       explodeFactor: 0,
       clippingOffset: 0,
@@ -213,20 +219,30 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  const selectStructure = useCallback((id: string | null) => {
-    setState((prev) => ({ ...prev, selectedStructureId: id }));
+  const selectStructure = useCallback((id: string | null, meshName: string | null = null) => {
+    setState((prev) => ({
+      ...prev,
+      selectedStructureId: id,
+      selectedMeshName: meshName,
+    }));
   }, []);
 
-  const hoverStructure = useCallback((id: string | null) => {
-    setState((prev) => (prev.hoveredStructureId === id ? prev : { ...prev, hoveredStructureId: id }));
+  const hoverStructure = useCallback((id: string | null, meshName: string | null = null) => {
+    setState((prev) =>
+      prev.hoveredStructureId === id && prev.hoveredMeshName === meshName
+        ? prev
+        : { ...prev, hoveredStructureId: id, hoveredMeshName: meshName }
+    );
   }, []);
 
-  const isolateStructure = useCallback((id: string | null) => {
+  const isolateStructure = useCallback((id: string | null, meshName: string | null = null) => {
     setState((prev) => ({
       ...prev,
       isolatedStructureId: id,
+      isolatedMeshName: meshName,
       selectedStructureId: id ?? prev.selectedStructureId,
-      dissectionMode: id ? "isolation" : "normal",
+      selectedMeshName: meshName ?? (id ? prev.selectedMeshName : null),
+      dissectionMode: id || meshName ? "isolation" : "normal",
     }));
   }, []);
 
@@ -236,13 +252,17 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
       if (mode === "normal") {
         next.explodeFactor = 0;
         next.isolatedStructureId = null;
+        next.isolatedMeshName = null;
         next.layerTransitionValue = 1;
       } else if (mode === "exploded" && prev.explodeFactor < 0.05) {
         next.explodeFactor = 0.65;
       } else if (mode === "transparency") {
         const layers = { ...prev.layers };
-        ([1, 2, 3, 4] as LayerNumber[]).forEach((num) => {
-          layers[num] = { ...layers[num], visible: true, opacity: Math.min(layers[num].opacity, 0.22) };
+        ([1, 2, 3, 4, 8] as LayerNumber[]).forEach((num) => {
+          layers[num] = {
+            ...layers[num],
+            opacity: num === 8 ? Math.min(layers[num].opacity, 0.35) : Math.min(layers[num].opacity, 0.2),
+          };
         });
         next.layers = layers;
       }
