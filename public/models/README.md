@@ -1,24 +1,20 @@
 # CORVANT 3D Anatomical Models Directory
 
-Place licensed, Blender-compatible **GLB / glTF 2.0** anatomical assets in this directory when integrating external datasets.
+This directory contains web-optimized, Draco-compressed **Z-Anatomy / BodyParts3D** GLB 2.0 assets (**2,827+ named anatomical structures**, ~18.9 MB total):
 
-## Required Coordinate System Convention
+- `skeletal.glb` (277 nodes / 160 meshes) — Full adult skeleton down to auditory ossicles
+- `joints.glb` (349 nodes / 184 meshes) — Ligaments, capsules, menisci, interosseous membranes
+- `muscular.glb` (669 nodes / 341 meshes) — Skeletal muscles and fascia
+- `nervous.glb` (580 nodes / 317 meshes) — Brain, spinal cord, cranial nerves, spinal nerves, plexuses, peripheral branches
+- `cardiovascular.glb` (676 nodes / 429 meshes) — Heart, coronary branches, arterial and venous trees
+- `visceral.glb` (118 nodes / 105 meshes) — Thoracic, abdominal, and pelvic internal organs
+- `lymphatic.glb` (158 nodes / 100 meshes) — Thymus, lymph nodes, lymphatic ducts
+- `LICENSE-Z-ANATOMY.txt` — Full CC BY-SA 4.0 / CC BY-SA 2.1 Japan attribution terms
 
-All GLB/glTF assets must conform to CORVANT's shared metric coordinate system (defined in `src/lib/assets/coordinate-system.ts`):
+## Attribution
 
-- **Units**: Meters (`1 unit = 1 m`)
-- **Up Axis**: `+Y` (superior)
-- **Anterior Axis**: `+Z` (facing forward toward the default anterior camera)
-- **Left / Right**: Subject's right is `-X`, subject's left is `+X` (standard anatomical position)
-- **Origin**: Ground plane midpoint between the feet (`y = 0`)
-- **Reference Adult Height**: `1.72 m`
+- **"BodyParts3D — The Database Center for Life Science — CC BY-SA 2.1 Japan"**
+- **"Z-Anatomy — The open source atlas of anatomy — CC BY-SA 4.0"**
+- Additional credits inside `LICENSE-Z-ANATOMY.txt` (University of Dundee CAHID, University of Washington).
 
-## Licensing & Provenance
-
-Do NOT place copyrighted or unlicensed anatomical models here. Every external asset must be registered in `src/lib/assets/asset-registry.ts` with:
-- `source` (dataset/author)
-- `license` (e.g. CC-BY 4.0, CC0, BodyParts3D attribution)
-- `kind` (`licensed_dataset` | `segmented_medical_imaging` | `authored_mesh` | `illustrative_procedural`)
-- `validated` (`boolean`)
-
-When no GLB file is present for a specimen ID, CORVANT gracefully renders its labeled **illustrative procedural 3D representation**.
+Local Draco WASM/JS decoder files live in `public/draco/`.
