@@ -44,8 +44,11 @@ export interface LayerPresetCombo {
 export interface AtlasState {
   layers: Record<LayerNumber, LayerState>;
   selectedStructureId: string | null;
+  selectedMeshName: string | null;
   hoveredStructureId: string | null;
+  hoveredMeshName: string | null;
   isolatedStructureId: string | null;
+  isolatedMeshName: string | null;
   dissectionMode: DissectionMode;
   explodeFactor: number;
   clippingAxis: ClippingAxis;
